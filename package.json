@@ -1,0 +1,21 @@
+{
+  "name": "consultas-bcra-arca-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "doctor": "node --env-file-if-exists=.env scripts/doctor.js",
+    "dev": "pnpm --filter @informe/shared build && pnpm --parallel -r dev",
+    "dev:api": "pnpm --filter @informe/api dev",
+    "dev:web": "pnpm --filter @informe/web dev",
+    "monotributo:update": "node scripts/actualizar-monotributo.mjs",
+    "test": "pnpm --filter @informe/api test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "license": "MIT"
+}
